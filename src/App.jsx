@@ -120,7 +120,7 @@ export default function App() {
   // Redirect to Amazon when user clicks "Want to Buy"
   const handleBuyAmazon = useCallback(
     (book) => {
-      const url = book.amazonUrl?.trim() || 'https://www.amazon.com/';
+      const url = book.amazonUrl?.trim() || 'https://www.amazon.co.uk/';
       showToast(`Opening "${book.title}" on Amazon…`);
       window.open(url, '_blank', 'noopener,noreferrer');
     },

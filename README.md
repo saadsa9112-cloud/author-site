@@ -25,4 +25,4 @@ npm run build
 
 ## Adding Your Real Book Covers & Amazon Links
 - Place custom cover artwork inside `public/images/` and update `coverImage` in `src/data/siteConfig.js`.
-- Replace each book's `amazonUrl` in `src/data/siteConfig.js` (or live via the Studio Editor) with your exact Amazon product URL (`https://www.amazon.in/dp/...` or `https://www.amazon.com/dp/...`).
+- Replace each book's `amazonUrl` in `src/data/siteConfig.js` (or live via the Studio Editor) with your exact Amazon product URL (`https://www.amazon.co.uk/dp/...` or `https://www.amazon.com/dp/...`).

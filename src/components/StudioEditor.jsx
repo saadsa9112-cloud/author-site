@@ -52,7 +52,7 @@ export default function StudioEditor({
       badge: 'New Title',
       shortAbout: 'Write a short, intriguing teaser about this book here.',
       hookLine: '“Add one unforgettable line from the book.”',
-      amazonUrl: 'https://www.amazon.com/',
+      amazonUrl: 'https://www.amazon.co.uk/',
     };
     onChange({ ...config, books: [...config.books, newBook] });
     onNotify('New book added to your 3D shelf');
@@ -177,7 +177,7 @@ export default function StudioEditor({
                         <input
                           className="studio-input"
                           value={book.amazonUrl || ''}
-                          placeholder="https://www.amazon.in/dp/..."
+                          placeholder="https://www.amazon.co.uk/dp/..."
                           onChange={(e) => updateBook(idx, 'amazonUrl', e.target.value)}
                         />
                       </label>

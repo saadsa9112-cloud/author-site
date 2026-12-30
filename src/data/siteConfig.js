@@ -106,7 +106,7 @@ export const defaultSiteConfig = {
       shortAbout:
         'When a retired cartographer discovers a row of brass lanterns burning over a vanished harbor, he must trace seven forgotten letters before the tide erases every name.',
       hookLine: '“Some lights do not guide you home; they remind you who waited.”',
-      amazonUrl: 'https://www.amazon.com/s?k=Lanterns+Over+Nocturne+book',
+      amazonUrl: 'https://www.amazon.co.uk/s?k=Lanterns+Over+Nocturne+book',
     },
     {
       id: 'the-glass-hourglass',
@@ -128,7 +128,7 @@ export const defaultSiteConfig = {
       shortAbout:
         'In a city where memories can be traded like currency inside sealed glass vessels, an apprentice archivist steals a forbidden hour that rewrites her family’s past.',
       hookLine: '“Time never vanishes. It simply changes hands.”',
-      amazonUrl: 'https://www.amazon.com/s?k=The+Glass+Hourglass+book',
+      amazonUrl: 'https://www.amazon.co.uk/s?k=The+Glass+Hourglass+book',
     },
     {
       id: 'ash-and-crimson-silk',
@@ -150,7 +150,7 @@ export const defaultSiteConfig = {
       shortAbout:
         'An intimate tapestry of love and survival told through silk-wrapped dispatches smuggled out of a burning royal conservatory during the last winter of an empire.',
       hookLine: '“What survived the fire was softer than steel, and harder to break.”',
-      amazonUrl: 'https://www.amazon.com/s?k=Ash+and+Crimson+Silk+book',
+      amazonUrl: 'https://www.amazon.co.uk/s?k=Ash+and+Crimson+Silk+book',
     },
     {
       id: 'atlas-of-lost-stars',
@@ -172,7 +172,7 @@ export const defaultSiteConfig = {
       shortAbout:
         'Armed with a brass astrolabe inherited from an estranged father, a young astronomer sails beyond charted waters in search of a constellation erased from modern maps.',
       hookLine: '“Look long enough at the dark and it begins to answer in gold.”',
-      amazonUrl: 'https://www.amazon.com/s?k=Atlas+of+Lost+Stars+book',
+      amazonUrl: 'https://www.amazon.co.uk/s?k=Atlas+of+Lost+Stars+book',
     },
     {
       id: 'the-quiet-hours',
@@ -194,7 +194,7 @@ export const defaultSiteConfig = {
       shortAbout:
         'Twenty-four luminous essays written at dawn — reflections on solitude, creative discipline, grief, and the quiet discipline required to notice beauty in ordinary days.',
       hookLine: '“Before the world wakes to ask what you built, ask what you felt.”',
-      amazonUrl: 'https://www.amazon.com/s?k=The+Quiet+Hours+book',
+      amazonUrl: 'https://www.amazon.co.uk/s?k=The+Quiet+Hours+book',
     },
   ],
 
@@ -283,7 +283,7 @@ export const defaultSiteConfig = {
   },
 
   socials: [
-    { label: 'Amazon Author', url: 'https://www.amazon.com/s?k=Kyle+West+books' },
+    { label: 'Amazon Author', url: 'https://www.amazon.co.uk/s?k=Kyle+West+books' },
     { label: 'Goodreads', url: 'https://www.goodreads.com/' },
     { label: 'Instagram', url: 'https://www.instagram.com/' },
     { label: 'X / Twitter', url: 'https://x.com/' },
