@@ -13,7 +13,7 @@ export const defaultSiteConfig = {
     monogram: 'K',
     role: 'Novelist · Essayist · Storyteller',
     imprint: 'Kyle West Literary Editions',
-    location: 'London · New Delhi',
+    location: 'London · Bloomsbury',
     email: 'hello@kylewestbooks.com',
     heroBadge: 'COLLECTOR ARCHIVE · MMXXVI',
     heroEyebrow: 'WHERE SILENCE BECOMES STORY',
@@ -269,8 +269,8 @@ export const defaultSiteConfig = {
       },
       {
         date: '28 FEB',
-        city: 'New Delhi',
-        venue: 'Bahrisons Literary Salon',
+        city: 'London',
+        venue: 'London Review Bookshop',
         title: 'In Conversation: Architecture of Memory',
       },
       {
