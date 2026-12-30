@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <radialGradient id="crimsonGlow" cx="48%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#3c1317"/>
+      <stop offset="48%" stop-color="#140a0c"/>
+      <stop offset="100%" stop-color="#060506"/>
+    </radialGradient>
+    <linearGradient id="silk1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e1218"/>
+      <stop offset="32%" stop-color="#a62c34"/>
+      <stop offset="56%" stop-color="#6c1820"/>
+      <stop offset="84%" stop-color="#bf3c42"/>
+      <stop offset="100%" stop-color="#380d11"/>
+    </linearGradient>
+    <linearGradient id="silk2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d25655" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#7c1d24" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#2c0b0e" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="goldLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fae5af"/>
+      <stop offset="100%" stop-color="#b48335"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.06"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#crimsonGlow)"/>
+
+  <!-- Flowing crimson silk ribbons -->
+  <path d="M-40,680 C120,620 140,420 295,430 C440,440 480,260 650,210 L650,290 C490,340 455,525 290,515 C145,505 130,695 -40,765 Z" fill="url(#silk1)" opacity="0.92"/>
+  <path d="M-30,270 C150,250 185,480 340,490 C475,500 500,660 640,720 L640,645 C515,595 480,435 345,425 C200,415 160,185 -30,205 Z" fill="url(#silk2)" opacity="0.82"/>
+  <!-- Fine luminous silk edge highlight -->
+  <path d="M-40,680 C120,620 140,420 295,430 C440,440 480,260 650,210" fill="none" stroke="#f0b68f" stroke-opacity="0.32" stroke-width="1.4"/>
+  <path d="M-30,270 C150,250 185,480 340,490 C475,500 500,660 640,720" fill="none" stroke="#f2a29d" stroke-opacity="0.28" stroke-width="1.2"/>
+
+  <!-- Botanical dark branch & gilded leaves -->
+  <path d="M90,780 C180,660 220,560 305,460 C375,375 435,295 495,155" fill="none" stroke="#0d0809" stroke-width="10" stroke-linecap="round"/>
+  <path d="M90,780 C180,660 220,560 305,460 C375,375 435,295 495,155" fill="none" stroke="#d4af6a" stroke-opacity="0.25" stroke-width="1.4"/>
+  <path d="M245,535 C205,485 155,470 112,468" fill="none" stroke="#0d0809" stroke-width="5" stroke-linecap="round"/>
+  <path d="M352,402 C408,395 452,418 492,442" fill="none" stroke="#0d0809" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Delicate gold-leaf olive leaves -->
+  <g fill="url(#goldLeaf)" opacity="0.88">
+    <path d="M168,478 C150,450 120,444 102,448 C118,470 144,482 168,478 Z"/>
+    <path d="M204,504 C200,468 180,444 162,434 C162,462 178,492 204,504 Z"/>
+    <path d="M398,402 C422,374 452,368 474,370 C454,394 426,408 398,402 Z"/>
+    <path d="M448,424 C478,412 504,418 524,428 C498,442 470,442 448,424 Z"/>
+    <path d="M424,282 C400,256 376,248 358,248 C374,270 398,284 424,282 Z"/>
+    <path d="M462,226 C492,208 518,210 534,218 C510,236 484,238 462,226 Z"/>
+  </g>
+
+  <!-- Floating gilded embers -->
+  <g fill="#f5d48a" filter="url(#glow)">
+    <circle cx="145" cy="340" r="2.6" opacity="0.85"/>
+    <circle cx="240" cy="255" r="2" opacity="0.7"/>
+    <circle cx="465" cy="540" r="2.8" opacity="0.8"/>
+    <circle cx="380" cy="655" r="2.2" opacity="0.65"/>
+    <circle cx="188" cy="645" r="2.1" opacity="0.72"/>
+    <circle cx="488" cy="304" r="1.9" opacity="0.75"/>
+  </g>
+
+  <rect width="600" height="900" filter="url(#grain)"/>
+</svg>

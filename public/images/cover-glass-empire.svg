@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">
+  <defs>
+    <radialGradient id="bgGlow" cx="52%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#3a2915"/>
+      <stop offset="42%" stop-color="#140f0c"/>
+      <stop offset="100%" stop-color="#060507"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d28b" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#f2d28b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f2d28b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8e3ab"/>
+      <stop offset="50%" stop-color="#d4af6a"/>
+      <stop offset="100%" stop-color="#8b6528"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff4da" stop-opacity="0.28"/>
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="72%" stop-color="#d4af6a" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#fff0cc" stop-opacity="0.32"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.055"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="600" height="900" fill="url(#bgGlow)"/>
+  <polygon points="0,120 480,0 600,190 120,900 0,900" fill="url(#beam)"/>
+  <polygon points="180,0 600,480 600,720 40,0" fill="url(#beam)" opacity="0.5"/>
+
+  <!-- Celestial hairline rings behind hourglass -->
+  <circle cx="300" cy="445" r="215" fill="none" stroke="#d4af6a" stroke-opacity="0.18" stroke-width="1"/>
+  <circle cx="300" cy="445" r="180" fill="none" stroke="#d4af6a" stroke-opacity="0.26" stroke-dasharray="4 10" stroke-width="1.2"/>
+
+  <!-- Hourglass brass caps -->
+  <rect x="188" y="218" width="224" height="16" rx="3" fill="url(#gold)"/>
+  <rect x="200" y="234" width="200" height="8" rx="2" fill="#5e431a"/>
+  <rect x="188" y="656" width="224" height="16" rx="3" fill="url(#gold)"/>
+  <rect x="200" y="648" width="200" height="8" rx="2" fill="#5e431a"/>
+
+  <!-- Hourglass side brass pillars -->
+  <rect x="204" y="234" width="5" height="414" fill="url(#gold)" opacity="0.8"/>
+  <rect x="391" y="234" width="5" height="414" fill="url(#gold)" opacity="0.8"/>
+
+  <!-- Glass bulbs -->
+  <path d="M214,242 C214,340 278,395 294,445 C278,495 214,550 214,648 L386,648 C386,550 322,495 306,445 C322,395 386,340 386,242 Z" fill="url(#glass)" stroke="url(#gold)" stroke-opacity="0.55" stroke-width="1.6"/>
+
+  <!-- Glowing sand pool & falling stream -->
+  <path d="M236,348 C258,368 282,402 296,435 L304,435 C318,402 342,368 364,348 C332,338 268,338 236,348 Z" fill="url(#gold)" opacity="0.72" filter="url(#softGlow)"/>
+  <path d="M228,646 C248,590 276,568 300,564 C324,568 352,590 372,646 Z" fill="url(#gold)" opacity="0.82"/>
+  <line x1="300" y1="440" x2="300" y2="572" stroke="#f7e2a8" stroke-width="2" opacity="0.9" filter="url(#softGlow)"/>
+
+  <!-- Floating upward golden embers -->
+  <g fill="#f5daa0" filter="url(#softGlow)">
+    <circle cx="292" cy="408" r="2.2" opacity="0.9"/>
+    <circle cx="312" cy="390" r="1.8" opacity="0.75"/>
+    <circle cx="276" cy="316" r="2.6" opacity="0.8"/>
+    <circle cx="332" cy="296" r="1.9" opacity="0.7"/>
+    <circle cx="176" cy="382" r="2.4" opacity="0.65"/>
+    <circle cx="428" cy="356" r="2.8" opacity="0.72"/>
+    <circle cx="446" cy="512" r="2.1" opacity="0.55"/>
+    <circle cx="152" cy="534" r="1.9" opacity="0.6"/>
+    <polygon points="300,432 308,445 300,458 292,445" fill="#fff1ca"/>
+  </g>
+  <g fill="#e6be73" opacity="0.75">
+    <rect x="242" y="294" width="4" height="4" transform="rotate(45 244 296)"/>
+    <rect x="362" y="274" width="3.5" height="3.5" transform="rotate(25 364 276)"/>
+    <rect x="412" y="424" width="5" height="5" transform="rotate(35 414 426)"/>
+    <rect x="184" y="466" width="4" height="4" transform="rotate(55 186 468)"/>
+  </g>
+
+  <rect width="600" height="900" filter="url(#grain)"/>
+</svg>
