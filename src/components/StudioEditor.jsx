@@ -45,7 +45,7 @@ export default function StudioEditor({
       reviews: '120',
       isbn: '978-0-000000-00-0',
       format: 'Hardcover · Kindle',
-      price: '$20.00',
+      price: '£20.00',
       coverImage: '/images/cover-nocturne.jpg',
       spineColor: '#151218',
       accentColor: '#d4af6a',
