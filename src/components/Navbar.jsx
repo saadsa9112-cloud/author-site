@@ -39,7 +39,7 @@ export default function Navbar({ brand, onNavigate, onOpenStudio }) {
             aria-label={brand.name}
           >
             <div className="brand-crest">
-              <span>{brand.monogram || brand.name?.[0] || 'H'}</span>
+              <span>{brand.monogram || brand.name?.[0] || 'K'}</span>
             </div>
             <div className="brand-text">
               <span className="brand-name">{brand.name}</span>

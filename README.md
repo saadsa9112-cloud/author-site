@@ -1,4 +1,4 @@
-# HANSIL — 3D Animated Author Website
+# KYLE WEST — 3D Animated Author Website
 
 A dark-luxury, fully 3D, animated author showcase built with **React + Vite**, **Three.js**, **Framer Motion**, and **Lenis** smooth scrolling.
 

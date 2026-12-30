@@ -148,7 +148,7 @@ export default function Scene3D({ paused = false }) {
       ctx.fillStyle = '#f8f5ef';
       ctx.font = '500 22px Georgia, serif';
       ctx.textAlign = 'center';
-      ctx.fillText('H A N S I L', 256, 128);
+      ctx.fillText('K Y L E  W E S T', 256, 128);
 
       ctx.fillStyle = 'rgba(235, 217, 178, 0.78)';
       ctx.font = 'italic 18px Georgia, serif';

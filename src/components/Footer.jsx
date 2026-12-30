@@ -15,7 +15,7 @@ export default function Footer({ brand, socials, onOpenStudio, onNavigate }) {
               }}
             >
               <div className="brand-crest">
-                <span>{brand.monogram || brand.name?.[0] || 'H'}</span>
+                <span>{brand.monogram || brand.name?.[0] || 'K'}</span>
               </div>
               <div className="brand-text">
                 <span className="brand-name">{brand.name}</span>

@@ -68,7 +68,7 @@ export default function BookLoader({ config, onComplete, onStateChange }) {
   // Build 6 physical seamless two-sided parchment leaves themed from the author's real books
   const leaves = useMemo(() => {
     const books = config?.books || [];
-    const brandName = config?.brand?.name || 'HANSIL';
+    const brandName = config?.brand?.name || 'KYLE WEST';
     return Array.from({ length: LEAF_COUNT }, (_, i) => {
       const book = books[i % Math.max(books.length, 1)];
       return {
@@ -441,7 +441,7 @@ export default function BookLoader({ config, onComplete, onStateChange }) {
               {/* Leather spine */}
               <div className="bl-spine">
                 <span className="bl-spine-band" />
-                <span className="bl-spine-label">{config?.brand?.name || 'HANSIL'}</span>
+                <span className="bl-spine-label">{config?.brand?.name || 'KYLE WEST'}</span>
                 <span className="bl-spine-band" />
               </div>
 
@@ -449,7 +449,7 @@ export default function BookLoader({ config, onComplete, onStateChange }) {
               <div className="bl-base-page">
                 <div className="bl-sheet-face bl-sheet-front">
                   <div className="bl-page-header">
-                    <span>{config?.brand?.name || 'HANSIL'}</span>
+                    <span>{config?.brand?.name || 'KYLE WEST'}</span>
                     <span>FINIS</span>
                   </div>
                   <div className="bl-page-body">
@@ -579,7 +579,7 @@ export default function BookLoader({ config, onComplete, onStateChange }) {
                       </svg>
                       <div>
                         <div className="bl-cover-title">
-                          {config?.brand?.name || 'HANSIL'}
+                          {config?.brand?.name || 'KYLE WEST'}
                         </div>
                         <div className="bl-cover-sub">
                           {config?.brand?.role?.split('·')[0]?.trim() || 'Collected Works'}
@@ -593,7 +593,7 @@ export default function BookLoader({ config, onComplete, onStateChange }) {
                     <div className="bl-exlibris">
                       <div className="bl-exlibris-top">EX LIBRIS</div>
                       <div className="bl-exlibris-name">
-                        {config?.brand?.name || 'HANSIL'}
+                        {config?.brand?.name || 'KYLE WEST'}
                       </div>
                       <div className="bl-exlibris-rule" />
                     </div>
@@ -604,7 +604,7 @@ export default function BookLoader({ config, onComplete, onStateChange }) {
           </div>
 
           <div className="bl-caption">
-            <span className="bl-brand-line">{config?.brand?.name || 'HANSIL'}</span>
+            <span className="bl-brand-line">{config?.brand?.name || 'KYLE WEST'}</span>
             <span ref={statusTextRef} className="bl-status-text">
               Preparing the collector’s edition…
             </span>

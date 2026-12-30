@@ -41,7 +41,7 @@ export default function AboutSection({ author, brand }) {
                     color: 'var(--gold-bright)',
                   }}
                 >
-                  {brand.monogram || brand.name?.[0] || 'H'}
+                  {brand.monogram || brand.name?.[0] || 'K'}
                 </div>
               )}
             </div>

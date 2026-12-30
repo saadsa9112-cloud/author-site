@@ -9,17 +9,17 @@
 
 export const defaultSiteConfig = {
   brand: {
-    name: 'HANSIL',
-    monogram: 'H',
+    name: 'KYLE WEST',
+    monogram: 'K',
     role: 'Novelist · Essayist · Storyteller',
-    imprint: 'Hansil Literary Editions',
+    imprint: 'Kyle West Literary Editions',
     location: 'London · New Delhi',
-    email: 'hello@hansilbooks.com',
+    email: 'hello@kylewestbooks.com',
     heroBadge: 'COLLECTOR ARCHIVE · MMXXVI',
     heroEyebrow: 'WHERE SILENCE BECOMES STORY',
     heroHeadline: 'Worlds Written in Ink & Gold',
     heroSubheadline:
-      'Step inside the literary universe of Hansil — atmospheric fiction, meditative essays, and finely bound stories crafted to linger long after the final page.',
+      'Step inside the literary universe of Kyle West — atmospheric fiction, meditative essays, and finely bound stories crafted to linger long after the final page.',
     primaryCta: 'Explore the Collection',
     secondaryCta: 'Meet the Author',
   },
@@ -31,8 +31,8 @@ export const defaultSiteConfig = {
     quote:
       'Every book is a lantern lowered into a quiet dark room. You write not to explain the shadows, but to give them shape.',
     bio: [
-      'Hansil is a novelist and essayist whose work lingers at the crossroads of memory, architecture, and quiet human longing. Raised between rain-washed coastal towns and vast inland libraries, every manuscript begins as a handwritten fragment pressed inside linen notebooks.',
-      'Across five published titles translated into nine languages, Hansil crafts slow-burning literary worlds defined by lyrical restraint, atmospheric tension, and unforgettable characters navigating turning points of history and heart.',
+      'Kyle West is a novelist and essayist whose work lingers at the crossroads of memory, architecture, and quiet human longing. Raised between rain-washed coastal towns and vast inland libraries, every manuscript begins as a handwritten fragment pressed inside linen notebooks.',
+      'Across five published titles translated into nine languages, Kyle West crafts slow-burning literary worlds defined by lyrical restraint, atmospheric tension, and unforgettable characters navigating turning points of history and heart.',
     ],
     stats: [
       { value: '05', label: 'Published Titles' },
@@ -40,7 +40,7 @@ export const defaultSiteConfig = {
       { value: '180K+', label: 'Readers Worldwide' },
       { value: '12', label: 'Literary Honors' },
     ],
-    signature: 'Hansil',
+    signature: 'Kyle West',
   },
 
   craft: {
@@ -90,7 +90,7 @@ export const defaultSiteConfig = {
       id: 'lanterns-over-nocturne',
       title: 'Lanterns Over Nocturne',
       subtitle: 'A Novel of Tidal Memory',
-      author: 'Hansil',
+      author: 'Kyle West',
       genre: 'Literary Fiction',
       year: '2026',
       pages: '368',
@@ -112,7 +112,7 @@ export const defaultSiteConfig = {
       id: 'the-glass-hourglass',
       title: 'The Glass Hourglass',
       subtitle: 'Chronicles of Borrowed Time',
-      author: 'Hansil',
+      author: 'Kyle West',
       genre: 'Speculative Fiction',
       year: '2024',
       pages: '412',
@@ -134,7 +134,7 @@ export const defaultSiteConfig = {
       id: 'ash-and-crimson-silk',
       title: 'Ash & Crimson Silk',
       subtitle: 'Letters from the Winter Court',
-      author: 'Hansil',
+      author: 'Kyle West',
       genre: 'Historical Drama',
       year: '2023',
       pages: '324',
@@ -156,7 +156,7 @@ export const defaultSiteConfig = {
       id: 'atlas-of-lost-stars',
       title: 'Atlas of Lost Stars',
       subtitle: 'Navigating the Unseen Sky',
-      author: 'Hansil',
+      author: 'Kyle West',
       genre: 'Poetic Adventure',
       year: '2021',
       pages: '390',
@@ -178,7 +178,7 @@ export const defaultSiteConfig = {
       id: 'the-quiet-hours',
       title: 'The Quiet Hours',
       subtitle: 'Essays on Stillness & Craft',
-      author: 'Hansil',
+      author: 'Kyle West',
       genre: 'Essays & Memoir',
       year: '2020',
       pages: '248',
@@ -234,7 +234,7 @@ export const defaultSiteConfig = {
     heading: 'Words from Readers & Critics',
     quotes: [
       {
-        text: 'Hansil writes with a rare painterly patience — every chapter feels less read than stepped inside.',
+        text: 'Kyle West writes with a rare painterly patience — every chapter feels less read than stepped inside.',
         source: 'The Literary Review',
         role: 'Lead Critic’s Selection',
       },
@@ -244,7 +244,7 @@ export const defaultSiteConfig = {
         role: 'Bestselling Novelist',
       },
       {
-        text: 'A master of quiet devastation and luminous hope. Hansil turns ordinary silence into timeless literature.',
+        text: 'A master of quiet devastation and luminous hope. Kyle West turns ordinary silence into timeless literature.',
         source: 'Meridian Arts Journal',
         role: 'Book of the Year Shortlist',
       },
@@ -283,14 +283,14 @@ export const defaultSiteConfig = {
   },
 
   socials: [
-    { label: 'Amazon Author', url: 'https://www.amazon.com/s?k=Hansil+books' },
+    { label: 'Amazon Author', url: 'https://www.amazon.com/s?k=Kyle+West+books' },
     { label: 'Goodreads', url: 'https://www.goodreads.com/' },
     { label: 'Instagram', url: 'https://www.instagram.com/' },
     { label: 'X / Twitter', url: 'https://x.com/' },
   ],
 };
 
-export const STORAGE_KEY = 'hansil_author_site_config_v1';
+export const STORAGE_KEY = 'kyle_west_author_site_config_v1';
 
 export function loadSiteConfig() {
   try {
