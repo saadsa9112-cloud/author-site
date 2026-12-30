@@ -5,6 +5,7 @@ import './styles/layout.css';
 import './styles/books3d.css';
 import './styles/studio.css';
 import './styles/bookLoader.css';
+import './styles/cardHovers.css';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
 

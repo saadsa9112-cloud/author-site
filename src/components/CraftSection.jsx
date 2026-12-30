@@ -2,25 +2,27 @@ import { useState } from 'react';
 import { RevealMask, RevealUp } from './Reveal';
 
 function CraftCard({ pillar, delay }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [tilt, setTilt] = useState({ x: 0, y: 0, active: false });
 
   const handleMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: -py * 12, y: px * 12 });
+    setTilt({ x: -py * 8, y: px * 9, active: true });
   };
 
   return (
-    <RevealUp delay={delay} style={{ perspective: '1000px' }}>
+    <RevealUp delay={delay} className="craft-card-slot">
       <article
         className="craft-card"
         style={{
           '--card-accent': pillar.accent,
-          transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          transform: tilt.active
+            ? `perspective(1000px) translate3d(0, -7px, 0) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`
+            : 'perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg)',
         }}
         onMouseMove={handleMove}
-        onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+        onMouseLeave={() => setTilt({ x: 0, y: 0, active: false })}
       >
         <div className="craft-roman">{pillar.index}</div>
         <h3 className="craft-title">{pillar.title}</h3>

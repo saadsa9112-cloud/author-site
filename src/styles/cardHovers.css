@@ -1,0 +1,348 @@
+/* ============================================================================
+   TACTILE BOOK-INSPIRED CARD FOLD & HOVER ANIMATIONS
+   - Equal-height luxury editorial grids (fixes uneven card bottoms)
+   - Paper "dog-ear" corner fold on hover revealing warm antique-gold underside
+   - Smooth 3D elevation, left bookmark accents, and refined micro-interactions
+   ============================================================================ */
+
+/* 1. Equal-height alignment across Craft & Acclaim grids */
+.craft-grid,
+.acclaim-grid {
+  align-items: stretch;
+}
+
+.craft-grid > div,
+.acclaim-grid > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.craft-card,
+.quote-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Reusable physical "dog-ear" folded page corner on hover (uses ::after) */
+.craft-card,
+.quote-card,
+.spotlight-panel,
+.newsletter-box,
+.timeline-card {
+  position: relative;
+}
+
+.craft-card::after,
+.quote-card::after,
+.spotlight-panel::after,
+.newsletter-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-bottom-left-radius: 3px;
+  /* Diagonal triangle: top-right half matches page bg behind card; lower-left half is the curled paper flap! */
+  background: linear-gradient(
+    225deg,
+    var(--fold-bg, #f8f5ef) 49.5%,
+    rgba(56, 45, 39, 0.14) 50%,
+    #efe7d8 52%,
+    #e2d5be 78%,
+    #d2c0a1 100%
+  );
+  box-shadow: -5px 6px 14px rgba(56, 45, 39, 0.12);
+  transition:
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.32s ease;
+  opacity: 0;
+}
+
+/* Exact page surface color matching behind each card for seamless cutout illusion */
+.craft-card {
+  --fold-bg: #f6f2eb;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quote-card {
+  --fold-bg: #f6f2eb;
+  overflow: hidden;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-panel {
+  --fold-bg: #f5f1ea;
+  transition:
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.newsletter-box {
+  --fold-bg: #efe9df;
+  overflow: hidden;
+  transition:
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Activate crisp dog-ear fold on hover */
+.craft-card:hover::after,
+.quote-card:hover::after {
+  width: 44px;
+  height: 44px;
+  opacity: 1;
+}
+
+.spotlight-panel:hover::after,
+.newsletter-box:hover::after {
+  width: 40px;
+  height: 40px;
+  opacity: 1;
+}
+
+/* 3. Craft Cards micro-interactions */
+.craft-card:hover {
+  border-color: rgba(182, 154, 104, 0.68);
+  box-shadow:
+    0 26px 56px rgba(56, 45, 39, 0.12),
+    0 6px 16px rgba(56, 45, 39, 0.05);
+}
+
+.craft-roman {
+  position: relative;
+  display: inline-block;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease;
+}
+
+.craft-roman::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-top: 10px;
+  background: var(--gold);
+  transform: scaleX(0.45);
+  transform-origin: left center;
+  opacity: 0.6;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.craft-card:hover .craft-roman {
+  transform: translate3d(0, -3px, 24px);
+  color: var(--gold-deep);
+}
+
+.craft-card:hover .craft-roman::after {
+  transform: scaleX(1.6);
+  opacity: 1;
+}
+
+.craft-card:hover .craft-title {
+  color: var(--espresso-deep);
+}
+
+.craft-title {
+  transition: color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.craft-card:hover .craft-title {
+  transform: translate3d(0, -2px, 18px);
+}
+
+/* 4. Timeline Milestone Cards — bottom-right dog-ear fold + animated left bookmark rail */
+.timeline-card {
+  overflow: hidden;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--gold-deep), var(--gold));
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  border-top-left-radius: 3px;
+  background: linear-gradient(
+    315deg,
+    #f0eae0 49.5%,
+    rgba(56, 45, 39, 0.14) 50%,
+    #efe7d8 52%,
+    #e2d5be 78%,
+    #d2c0a1 100%
+  );
+  box-shadow: -4px -4px 12px rgba(56, 45, 39, 0.1);
+  opacity: 0;
+  transition:
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.timeline-item:hover .timeline-card {
+  transform: translate3d(8px, -3px, 0);
+  border-color: var(--border-gold);
+  box-shadow:
+    0 24px 52px rgba(56, 45, 39, 0.11),
+    0 4px 14px rgba(56, 45, 39, 0.05);
+}
+
+.timeline-item:hover .timeline-card::before {
+  transform: scaleY(1);
+}
+
+.timeline-item:hover .timeline-card::after {
+  width: 34px;
+  height: 34px;
+  opacity: 1;
+}
+
+.timeline-node {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    box-shadow 0.35s ease;
+}
+
+.timeline-item:hover .timeline-node {
+  transform: scale(1.28);
+  background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(182, 154, 104, 0.22);
+}
+
+/* 5. Acclaim Quote Cards — lift + dog-ear fold + floating antique gold mark */
+.quote-card:hover {
+  transform: translate3d(0, -8px, 0);
+  border-color: rgba(182, 154, 104, 0.68);
+  box-shadow:
+    0 28px 58px rgba(56, 45, 39, 0.12),
+    0 6px 16px rgba(56, 45, 39, 0.05);
+}
+
+.quote-mark {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.quote-card:hover .quote-mark {
+  transform: translate3d(0, -4px, 0) scale(1.08);
+  color: var(--gold-deep);
+  opacity: 0.95;
+}
+
+/* 6. Selected Book Spotlight & Newsletter gentle lift */
+.spotlight-panel:hover,
+.newsletter-box:hover {
+  transform: translate3d(0, -5px, 0);
+  border-color: rgba(182, 154, 104, 0.65);
+  box-shadow:
+    0 30px 64px rgba(56, 45, 39, 0.12),
+    0 6px 18px rgba(56, 45, 39, 0.05);
+}
+
+/* 7. Upcoming Events rows — clean white card lift + left gold ribbon on hover */
+.event-row {
+  position: relative;
+  border-radius: 3px;
+  padding-inline: 12px;
+  transition:
+    background 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.event-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 2.5px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.event-row:hover {
+  background: #ffffff;
+  padding-left: 22px;
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 14px 32px rgba(56, 45, 39, 0.08);
+  border-bottom-color: transparent;
+}
+
+.event-row:hover::before {
+  transform: scaleY(1);
+}
+
+/* 8. Honors ribbon subtle gold lift */
+.honor-item {
+  padding: 6px 10px;
+  border-radius: 2px;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.honor-item:hover {
+  transform: translate3d(0, -3px, 0);
+  color: var(--gold-deep);
+}
+
+/* 9. Author portrait offset border tactile depth on hover */
+.portrait-border-offset {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.portrait-frame:hover .portrait-border-offset {
+  transform: translate3d(-6px, 6px, -20px);
+  opacity: 0.92;
+}
+
+/* 10. Touch devices / reduced motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  .craft-card::after,
+  .quote-card::after,
+  .spotlight-panel::after,
+  .newsletter-box::after,
+  .timeline-card::after {
+    transition-duration: 0.15s !important;
+  }
+}
