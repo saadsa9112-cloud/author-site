@@ -1,6 +1,4 @@
-import { SlidersHorizontal } from 'lucide-react';
-
-export default function Footer({ brand, socials, onOpenStudio, onNavigate }) {
+export default function Footer({ brand, socials, onNavigate }) {
   return (
     <footer className="site-footer">
       <div className="container">
@@ -53,24 +51,6 @@ export default function Footer({ brand, socials, onOpenStudio, onNavigate }) {
           <span>
             © {new Date().getFullYear()} {brand.name}. All rights reserved.
           </span>
-
-          <button
-            type="button"
-            onClick={onOpenStudio}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 7,
-              color: 'var(--espresso)',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '10.5px',
-              letterSpacing: '0.16em',
-              textTransform: 'uppercase',
-            }}
-          >
-            <SlidersHorizontal size={12} />
-            Open Studio Editor (Define Everything)
-          </button>
         </div>
       </div>
     </footer>

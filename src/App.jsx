@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Lenis from 'lenis';
 import { ExternalLink } from 'lucide-react';
-import { defaultSiteConfig, loadSiteConfig, STORAGE_KEY } from './data/siteConfig';
+import { defaultSiteConfig } from './data/siteConfig';
 import Scene3D from './components/Scene3D';
 import ScrollProgress from './components/ScrollProgress';
 import Navbar from './components/Navbar';
@@ -15,13 +15,11 @@ import QuotesAndPress from './components/QuotesAndPress';
 import EventsAndNewsletter from './components/EventsAndNewsletter';
 import Footer from './components/Footer';
 import BookInspectModal from './components/BookInspectModal';
-import StudioEditor from './components/StudioEditor';
 import BookLoader from './components/BookLoader';
 
 export default function App() {
-  const [config, setConfig] = useState(loadSiteConfig);
+  const config = defaultSiteConfig;
   const [inspectBook, setInspectBook] = useState(null);
-  const [studioOpen, setStudioOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [loaderPhase, setLoaderPhase] = useState('loading'); // 'loading' | 'error' | 'revealing' | 'done'
@@ -58,12 +56,11 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll and lock document scroll while modal, studio drawer, mobile menu, or book loader is active
+  // Pause Lenis scroll and lock document scroll while modal, mobile menu, or book loader is active
   useEffect(() => {
     const lenis = lenisRef.current;
     const locked =
       Boolean(inspectBook) ||
-      studioOpen ||
       mobileNavOpen ||
       loaderPhase === 'loading' ||
       loaderPhase === 'error';
@@ -81,27 +78,7 @@ export default function App() {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
-  }, [inspectBook, studioOpen, mobileNavOpen, loaderPhase]);
-
-  // Persist Studio Editor changes locally
-  const handleConfigChange = useCallback((nextConfig) => {
-    setConfig(nextConfig);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextConfig));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, []);
-
-  const handleResetConfig = useCallback(() => {
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Ignore
-    }
-    setConfig(defaultSiteConfig);
-    showToast('Restored default site configuration');
-  }, [showToast]);
+  }, [inspectBook, mobileNavOpen, loaderPhase]);
 
   const handleNavigate = useCallback((href) => {
     if (lenisRef.current) lenisRef.current.start();
@@ -150,7 +127,6 @@ export default function App() {
         <Navbar
           brand={config.brand}
           onNavigate={handleNavigate}
-          onOpenStudio={() => setStudioOpen(true)}
           mobileOpen={mobileNavOpen}
           onMobileOpenChange={setMobileNavOpen}
         />
@@ -189,7 +165,6 @@ export default function App() {
           brand={config.brand}
           socials={config.socials}
           onNavigate={handleNavigate}
-          onOpenStudio={() => setStudioOpen(true)}
         />
         </div>
 
@@ -197,15 +172,6 @@ export default function App() {
           book={inspectBook}
           onClose={() => setInspectBook(null)}
           onBuyAmazon={handleBuyAmazon}
-        />
-
-        <StudioEditor
-          open={studioOpen}
-          config={config}
-          onChange={handleConfigChange}
-          onReset={handleResetConfig}
-          onClose={() => setStudioOpen(false)}
-          onNotify={showToast}
         />
 
         <AnimatePresence>

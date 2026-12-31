@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, SlidersHorizontal, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Books', href: '#books' },
@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { label: 'Events', href: '#events' },
 ];
 
-export default function Navbar({ brand, onNavigate, onOpenStudio, mobileOpen: controlledOpen, onMobileOpenChange }) {
+export default function Navbar({ brand, onNavigate, mobileOpen: controlledOpen, onMobileOpenChange }) {
   const [scrolled, setScrolled] = useState(false);
   const [internalOpen, setInternalOpen] = useState(false);
   const mobileOpen = controlledOpen ?? internalOpen;
@@ -63,25 +63,14 @@ export default function Navbar({ brand, onNavigate, onOpenStudio, mobileOpen: co
             ))}
           </ul>
 
-          <div className="nav-actions">
-            <button
-              type="button"
-              className="nav-studio-btn"
-              onClick={onOpenStudio}
-              title="Edit author bio, books, and Amazon URLs live"
-            >
-              <SlidersHorizontal size={13} />
-              Define Site
-            </button>
-            <button
-              type="button"
-              className="mobile-menu-toggle"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu size={20} />
-            </button>
-          </div>
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu size={20} />
+          </button>
         </div>
       </header>
 
@@ -116,17 +105,6 @@ export default function Navbar({ brand, onNavigate, onOpenStudio, mobileOpen: co
                 {item.label}
               </motion.a>
             ))}
-            <button
-              type="button"
-              className="btn-outline"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenStudio();
-              }}
-            >
-              <SlidersHorizontal size={14} />
-              Define Site
-            </button>
           </motion.div>
         )}
       </AnimatePresence>

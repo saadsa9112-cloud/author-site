@@ -2,8 +2,7 @@
  * =============================================================================
  * CENTRAL AUTHOR WEBSITE CONFIGURATION
  * Everything shown across this website is defined in this single file.
- * You can edit this file directly OR click "Studio Editor" in the website
- * footer to customize text, books, and Amazon links live in your browser.
+ * Edit this file directly to customize text, books, and Amazon links.
  * =============================================================================
  */
 
@@ -289,27 +288,3 @@ export const defaultSiteConfig = {
     { label: 'X / Twitter', url: 'https://x.com/' },
   ],
 };
-
-export const STORAGE_KEY = 'kyle_west_author_site_config_v1';
-
-export function loadSiteConfig() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultSiteConfig;
-    const parsed = JSON.parse(raw);
-    return {
-      ...defaultSiteConfig,
-      ...parsed,
-      brand: { ...defaultSiteConfig.brand, ...(parsed.brand || {}) },
-      author: { ...defaultSiteConfig.author, ...(parsed.author || {}) },
-      craft: { ...defaultSiteConfig.craft, ...(parsed.craft || {}) },
-      timeline: { ...defaultSiteConfig.timeline, ...(parsed.timeline || {}) },
-      acclaim: { ...defaultSiteConfig.acclaim, ...(parsed.acclaim || {}) },
-      events: { ...defaultSiteConfig.events, ...(parsed.events || {}) },
-      books: Array.isArray(parsed.books) && parsed.books.length > 0 ? parsed.books : defaultSiteConfig.books,
-      socials: Array.isArray(parsed.socials) ? parsed.socials : defaultSiteConfig.socials,
-    };
-  } catch {
-    return defaultSiteConfig;
-  }
-}
