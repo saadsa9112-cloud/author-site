@@ -22,6 +22,7 @@ export default function App() {
   const [config, setConfig] = useState(loadSiteConfig);
   const [inspectBook, setInspectBook] = useState(null);
   const [studioOpen, setStudioOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [loaderPhase, setLoaderPhase] = useState('loading'); // 'loading' | 'error' | 'revealing' | 'done'
   const lenisRef = useRef(null);
@@ -57,12 +58,13 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll and lock document scroll while modal, studio drawer, or book loader is active
+  // Pause Lenis scroll and lock document scroll while modal, studio drawer, mobile menu, or book loader is active
   useEffect(() => {
     const lenis = lenisRef.current;
     const locked =
       Boolean(inspectBook) ||
       studioOpen ||
+      mobileNavOpen ||
       loaderPhase === 'loading' ||
       loaderPhase === 'error';
 
@@ -71,16 +73,15 @@ export default function App() {
       else lenis.start();
     }
 
-    if (loaderPhase === 'loading' || loaderPhase === 'error') {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    const overflowValue = locked ? 'hidden' : '';
+    document.documentElement.style.overflow = overflowValue;
+    document.body.style.overflow = overflowValue;
 
     return () => {
+      document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
     };
-  }, [inspectBook, studioOpen, loaderPhase]);
+  }, [inspectBook, studioOpen, mobileNavOpen, loaderPhase]);
 
   // Persist Studio Editor changes locally
   const handleConfigChange = useCallback((nextConfig) => {
@@ -103,15 +104,16 @@ export default function App() {
   }, [showToast]);
 
   const handleNavigate = useCallback((href) => {
+    if (lenisRef.current) lenisRef.current.start();
     if (href === '#top') {
-      if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 1.1 });
+      if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 1.1, force: true });
       else window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
     const target = document.querySelector(href);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -64, duration: 1.15 });
+      lenisRef.current.scrollTo(target, { offset: -64, duration: 1.15, force: true });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
@@ -149,6 +151,8 @@ export default function App() {
           brand={config.brand}
           onNavigate={handleNavigate}
           onOpenStudio={() => setStudioOpen(true)}
+          mobileOpen={mobileNavOpen}
+          onMobileOpenChange={setMobileNavOpen}
         />
 
         <div

@@ -11,9 +11,11 @@ const NAV_ITEMS = [
   { label: 'Events', href: '#events' },
 ];
 
-export default function Navbar({ brand, onNavigate, onOpenStudio }) {
+export default function Navbar({ brand, onNavigate, onOpenStudio, mobileOpen: controlledOpen, onMobileOpenChange }) {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const mobileOpen = controlledOpen ?? internalOpen;
+  const setMobileOpen = onMobileOpenChange ?? setInternalOpen;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -87,6 +89,7 @@ export default function Navbar({ brand, onNavigate, onOpenStudio }) {
         {mobileOpen && (
           <motion.div
             className="mobile-nav-overlay"
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
